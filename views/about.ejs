@@ -1,0 +1,186 @@
+<%- include("partials/header.ejs") %>
+
+<main class="container py-5 position-relative">
+  <!-- Tech Spotlight Background -->
+  <div class="tech-spotlight"></div>
+
+  <!-- About Me Header: Professional Introduction -->
+  <section class="text-center mb-5" data-aos="fade-up">
+    <i class="bi bi-code-slash display-3 text-primary portfolio-neon"></i>
+    <h1 class="fw-bold mt-3 text-primary">Mohammed Aslam P: Full Stack Developer</h1>
+    <p class="text-muted fs-5">💻 Web Application Architect | 🔒 Cybersecurity Specialist | 🚀 Innovative Problem Solver</p>
+  </section>
+
+  <!-- Profile & Bio Section: Professional Summary -->
+  <section class="row align-items-center mb-5 bg-dark text-white rounded p-4">
+    <div class="col-md-5 text-center mb-4 mb-md-0" data-aos="zoom-in">
+      <img src="/images/Noah Samuel Velez.jpg" alt="Mohammed Aslam Profile" class="img-fluid rounded-4 shadow-lg" style="max-width: 100%; height: auto; border: 4px solid #007bff;">
+    </div>
+    <div class="col-md-7" data-aos="fade-left">
+      <p class="fs-5 mb-3 text-primary">
+        <strong>Profile: Mohammed Aslam P</strong> — Full Stack Developer based in Malappuram, Kerala.
+      </p>
+      <p class="text-muted">
+        As a detail-oriented developer, I specialize in crafting <strong>responsive, secure, and scalable web applications</strong> using <strong>Python, Django, Node.js, and React.js</strong>. My projects, including <strong>Electrolyze</strong> (e-commerce platform), <strong>Operational CRM</strong> (enterprise solution), and <strong>MyPortfolio</strong> (resume builder), demonstrate my expertise in RESTful API design and intuitive UI/UX.
+      </p>
+      <p class="text-muted">
+        With certifications in <strong>Ethical Hacking (CEH)</strong> and Hardware & Networking, I embed security-first principles into my work, leveraging tools like <strong>OAuth, JWT, and Django REST Framework</strong>. Proficient in <strong>PostgreSQL, MySQL, NumPy, and Pandas</strong>, I optimize performance and data-driven solutions.
+      </p>
+      <p class="text-muted">
+        Driven by a passion for clean code and continuous learning, I aim to solve real-world challenges through innovative, maintainable solutions. Connect with me on <a href="https://github.com/aslm404" class="text-primary">GitHub</a> or <a href="https://www.linkedin.com/in/aslm404" class="text-primary">LinkedIn</a> to explore my work.
+      </p>
+    </div>
+  </section>
+
+  <!-- Quote Section: Developer Insight -->
+  <section class="mb-5 text-center" data-aos="fade-up">
+    <h2 class="h4 text-primary mb-4 portfolio-neon">💡 Developer Insight</h2>
+    <div class="card border-0 shadow-sm bg-dark p-4 text-white">
+      <p id="developer-quote" class="fs-5 text-white mb-0">"Code is the bridge between ideas and reality."</p>
+    </div>
+  </section>
+
+  <!-- Timeline Section: Career Milestones -->
+  <section class="mb-5" data-aos="fade-up">
+    <h2 class="h4 text-primary mb-4 text-center">📜 Career Milestones</h2>
+    <div class="timeline">
+      <% const timeline = [
+        { year: "2024-2025", mission: "Electrolyze E-Commerce", desc: "Built a Django-based e-commerce platform with secure checkout and responsive design.", icon: "bi bi-cart-fill" },
+        { year: "2025", mission: "Operational CRM", desc: "Developed a role-based CRM with RESTful APIs and automated workflows.", icon: "bi bi-gear-fill" },
+        { year: "2025", mission: "MyPortfolio", desc: "Created a Node.js portfolio with resume builder and PDF export.", icon: "bi bi-file-person-fill" }
+      ]; %>
+      <% timeline.forEach((entry, index) => { %>
+        <div class="timeline-item" data-aos="<%= index % 2 === 0 ? 'fade-right' : 'fade-left' %>" data-aos-delay="<%= 200 + index * 100 %>">
+          <div class="timeline-content bg-dark text-white">
+            <i class="<%= entry.icon %> text-primary fs-3"></i>
+            <h5 class="text-white"><%= entry.year %>: <%= entry.mission %></h5>
+            <p class="text-muted"><%= entry.desc %></p>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+  </section>
+
+  <!-- Challenges Section: Technical Achievements -->
+  <section class="mb-5" data-aos="fade-up">
+    <h2 class="h4 text-primary mb-4 text-center">🏆 Technical Achievements</h2>
+    <div class="row g-4">
+      <% const achievements = [
+        { challenge: "E-Commerce Scalability", desc: "Optimized Electrolyze with advanced filtering and fast page loads using Django and Bootstrap.", icon: "bi bi-speedometer2" },
+        { challenge: "CRM Microservices", desc: "Designed RESTful APIs with Django REST Framework for scalable CRM architecture.", icon: "bi bi-diagram-3-fill" },
+        { challenge: "Secure Authentication", desc: "Implemented OAuth and JWT for robust user authentication across projects.", icon: "bi bi-shield-lock-fill" }
+      ]; %>
+      <% achievements.forEach((achievement, index) => { %>
+        <div class="col-md-4" data-aos="<%= index % 2 === 0 ? 'fade-right' : 'fade-left' %>" data-aos-delay="<%= 200 + index * 100 %>">
+          <div class="card border-0 shadow-sm h-100 bg-dark text-white text-center achievement-entry">
+            <div class="card-body">
+              <i class="<%= achievement.icon %> text-primary fs-3 mb-2"></i>
+              <h5 class="card-title text-white"><%= achievement.challenge %></h5>
+              <p class="card-text text-muted"><%= achievement.desc %></p>
+            </div>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+  </section>
+
+  <!-- Collaborators Section: Professional Network -->
+  <section class="mb-5" data-aos="fade-up">
+    <h2 class="h4 text-primary mb-4 text-center">🤝 Professional Network</h2>
+    <div class="row g-4">
+      <% const collaborators = [
+        { name: "Mentor", role: "Technical Guide", desc: "Shaped expertise in Django and RESTful API design.", icon: "bi bi-person-check-fill" },
+        { name: "Team Lead", role: "Collaborator", desc: "Co-developed scalable CRM and e-commerce solutions.", icon: "bi bi-people-fill" },
+        { name: "Security Expert", role: "Advisor", desc: "Guided secure coding and ethical hacking practices.", icon: "bi bi-shield-fill" }
+      ]; %>
+      <% collaborators.forEach((collaborator, index) => { %>
+        <div class="col-md-4" data-aos="<%= index % 2 === 0 ? 'fade-right' : 'fade-left' %>" data-aos-delay="<%= 200 + index * 100 %>">
+          <div class="card border-0 shadow-sm h-100 bg-dark text-white text-center network-node">
+            <div class="card-body">
+              <i class="<%= collaborator.icon %> text-primary fs-3 mb-2"></i>
+              <h5 class="card-title text-white"><%= collaborator.name %></h5>
+              <p class="card-text text-muted"><strong><%= collaborator.role %></strong>: <%= collaborator.desc %></p>
+            </div>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+  </section>
+
+  <!-- Interactive Contact Section: Get in Touch -->
+  <section class="mb-5 text-center" data-aos="fade-up">
+    <h2 class="h4 text-primary mb-4">📡 Get in Touch</h2>
+    <a href="/"><button id="contact-btn" class="btn btn-lg btn-primary hover-scale">Send Message</button></a>
+    <p id="mission-prompt" class="text-muted fs-5 mt-3"></p>
+  </section>
+
+  <!-- Skills Highlight Section: Technical Expertise -->
+  <section class="mb-5" data-aos="fade-up">
+    <h2 class="h4 mb-4 text-center text-primary">✨ Technical Expertise</h2>
+    <div class="row row-cols-1 row-cols-md-2 g-4">
+      <div class="col" data-aos="fade-right">
+        <div class="card border-0 shadow-sm h-100 bg-dark text-white system-spec">
+          <div class="card-body">
+            <h5 class="card-title text-white">💻 Full-Stack Development</h5>
+            <p class="card-text text-muted">Django, Node.js, React.js, Express.js, Bootstrap.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col" data-aos="fade-left">
+        <div class="card border-0 shadow-sm h-100 bg-dark text-white system-spec">
+          <div class="card-body">
+            <h5 class="card-title text-white">🛡️ Cybersecurity</h5>
+            <p class="card-text text-muted">Ethical Hacking (CEH), OAuth, JWT, secure APIs.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col" data-aos="fade-right">
+        <div class="card border-0 shadow-sm h-100 bg-dark text-white system-spec">
+          <div class="card-body">
+            <h5 class="card-title text-white">📊 Data Tools</h5>
+            <p class="card-text text-muted">NumPy, Pandas, Matplotlib, PostgreSQL, MySQL.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col" data-aos="fade-left">
+        <div class="card border-0 shadow-sm h-100 bg-dark text-white system-spec">
+          <div class="card-body">
+            <h5 class="card-title text-white">🚀 Active Projects</h5>
+            <p class="card-text text-muted">Electrolyze, Operational CRM, MyPortfolio.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  AOS.init({ duration: 1000 });
+
+  // Random Developer Quotes
+  const quotes = [
+    "Code is the bridge between ideas and reality.",
+    "Build secure, scale fast, learn always.",
+    "Every bug is a lesson in disguise.",
+    "Innovation thrives in clean, modular code.",
+    "Technology empowers, but security protects."
+  ];
+  const quoteElement = document.getElementById('developer-quote');
+  quoteElement.textContent = quotes[Math.floor(Math.random() * quotes.length)];
+
+  // Interactive Mission Prompts
+  const missions = [
+    "Design a RESTful API for a scalable web application.",
+    "Optimize a Django platform for high-traffic performance.",
+    "Implement secure JWT authentication for a project.",
+    "Analyze data with Pandas for business insights.",
+    "Develop a responsive UI with React.js and Bootstrap."
+  ];
+  const missionPrompt = document.getElementById('mission-prompt');
+  const contactBtn = document.getElementById('contact-btn');
+  contactBtn.addEventListener('click', () => {
+    missionPrompt.textContent = `Task: ${missions[Math.floor(Math.random() * missions.length)]}`;
+  });
+</script>
+
+<%- include("partials/footer.ejs") %>

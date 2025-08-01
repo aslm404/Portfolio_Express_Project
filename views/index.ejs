@@ -1,0 +1,99 @@
+<%- include("partials/header.ejs") %>
+
+<main class="container py-5 position-relative">
+  <!-- Tech Spotlight Background -->
+  <div class="tech-spotlight"></div>
+
+  <!-- Hero Section: Professional Introduction -->
+  <section class="text-center mb-5" data-aos="zoom-in" data-aos-delay="100">
+    <img src="/images/Jacinto Dwight Collins.jpg" alt="Mohammed Aslam Profile" class="rounded-circle shadow mb-3" width="160" height="160" style="object-fit: cover; border: 4px solid #007bff;">
+    <h1 class="display-4 fw-bold text-primary typing-effect">Mohammed Aslam P</h1>
+    <p class="lead text-secondary">🚀 Full Stack Developer | 💻 Web Application Architect | 🔒 Security Enthusiast</p>
+    <a href="/resume-form" class="btn btn-lg btn-primary shadow-sm mt-3 hover-scale">Build Your Resume</a>
+  </section>
+
+  <!-- Skills Section: Technical Expertise -->
+  <section class="mb-5" data-aos="fade-up" data-aos-delay="200">
+    <h2 class="h4 text-primary mb-4 text-center">🛠 Technical Expertise</h2>
+    <div class="row g-4">
+      <% const skills = [
+        { name: "Programming", desc: "Python, JavaScript, C, SQL for scalable and secure applications.", icon: "bi bi-code-slash" },
+        { name: "Frameworks", desc: "Django, React.js, Node.js, Express.js for rapid API and web development.", icon: "bi bi-gear-fill" },
+        { name: "Data & Tools", desc: "PostgreSQL, MySQL, NumPy, Pandas, Git for data-driven solutions.", icon: "bi bi-database-fill" },
+        { name: "Security", desc: "Ethical Hacking (CEH), OAuth, JWT for robust authentication.", icon: "bi bi-shield-lock-fill" }
+      ]; %>
+      <% skills.forEach((skill, index) => { %>
+        <div class="col-md-3" data-aos="<%= index % 2 === 0 ? 'fade-right' : 'fade-left' %>" data-aos-delay="<%= 200 + index * 100 %>">
+          <div class="card border-0 shadow-sm h-100 bg-dark text-white text-center tech-module">
+            <div class="card-body">
+              <i class="<%= skill.icon %> text-primary fs-2 mb-2"></i>
+              <h5 class="card-title text-white"><%= skill.name %></h5>
+              <p class="card-text text-muted"><%= skill.desc %></p>
+            </div>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+  </section>
+
+  <!-- Projects Section: Professional Projects -->
+  <section class="mb-5" data-aos="fade-up" data-aos-delay="300">
+    <h2 class="h4 text-primary mb-4">📂 Professional Projects</h2>
+    <div class="row g-4">
+      <% const projects = [
+        { title: "Electrolyze", desc: "Django-based e-commerce platform with secure checkout and responsive design.", link: "https://github.com/aslm404/Ecom_Django_Project", tag: "E-Commerce" },
+        { title: "Operational CRM", desc: "Role-based CRM with RESTful APIs and automated workflows using Django.", link: "https://github.com/aslm404/crm-django-project", tag: "Enterprise" },
+        { title: "MyPortfolio", desc: "Node.js-driven portfolio with resume builder and PDF export functionality.", link: "https://github.com/aslm404/Portfolio_Express_Project", tag: "Personal" }
+      ]; %>
+      <% projects.forEach((project, index) => { %>
+        <div class="col-md-4" data-aos="<%= index % 2 === 0 ? 'fade-right' : 'fade-left' %>" data-aos-delay="<%= 200 + index * 100 %>">
+          <div class="card border-0 shadow-sm h-100 bg-dark text-white project-log">
+            <div class="card-body">
+              <span class="badge bg-primary text-white mb-2"><%= project.tag %></span>
+              <h5 class="card-title text-white"><%= project.title %></h5>
+              <p class="card-text text-muted"><%= project.desc %></p>
+              <a href="<%= project.link %>" class="btn btn-sm btn-outline-primary hover-scale">View Project</a>
+            </div>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+  </section>
+
+  <!-- Contact Section: Get in Touch -->
+  <section id="contact" class="mb-5" data-aos="fade-up" data-aos-delay="500">
+    <h2 class="h4 text-primary mb-3">📧 Get in Touch</h2>
+    <form action="/contact" method="POST" class="p-4 border rounded shadow-sm bg-dark text-white">
+      <div class="mb-3">
+        <input type="text" class="form-control bg-dark text-white" name="name" placeholder="Your Name" required>
+      </div>
+      <div class="mb-3">
+        <input type="email" class="form-control bg-dark text-white" name="email" placeholder="Your Email" required>
+      </div>
+      <div class="mb-3">
+        <textarea class="form-control bg-dark text-white" name="message" rows="4" placeholder="Your Message..." required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary hover-scale">Send Message</button>
+    </form>
+  </section>
+</main>
+
+<script>
+  AOS.init({ duration: 700 });
+
+  // Typing Effect for Name
+  const typingElement = document.querySelector('.typing-effect');
+  const text = typingElement.textContent;
+  typingElement.textContent = '';
+  let i = 0;
+  function type() {
+    if (i < text.length) {
+      typingElement.textContent += text.charAt(i);
+      i++;
+      setTimeout(type, 50);
+    }
+  }
+  setTimeout(type, 500);
+</script>
+
+<%- include("partials/footer.ejs") %>

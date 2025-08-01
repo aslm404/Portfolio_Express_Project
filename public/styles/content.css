@@ -1,0 +1,379 @@
+html,
+body {
+  height: 100%;
+  background-color: #121212; /* Dark tech background */
+  color: #e0e0e0; /* Light gray for readability */
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: stretch;
+  font-family: 'Roboto Mono', monospace; /* Developer-friendly font */
+}
+
+header,
+footer {
+  flex: 0 0 auto;
+}
+
+main {
+  text-align: center;
+  padding: 5vmin;
+  flex: 1 0 auto;
+}
+
+h1 {
+  text-align: center;
+  color: #007bff; /* Professional blue accent */
+}
+
+p {
+  color: #b0b0b0; /* Muted gray for secondary text */
+}
+
+form {
+  margin-top: 50px;
+  margin-bottom: 70px;
+}
+
+.feedback-input {
+  color: #e0e0e0;
+  font-weight: 500;
+  font-size: 18px;
+  border-radius: 5px;
+  line-height: 22px;
+  background-color: #1e1e1e; /* Dark tech input background */
+  border: 2px solid #007bff; /* Blue border */
+  transition: all 0.3s;
+  padding: 13px;
+  margin-bottom: 15px;
+  width: 100%;
+  box-sizing: border-box;
+  outline: 0;
+}
+
+.feedback-input:focus {
+  border: 2px solid #28a745; /* Green on focus for developer vibe */
+}
+
+textarea {
+  height: 150px;
+  line-height: 150%;
+  resize: vertical;
+}
+
+[type="submit"] {
+  width: 100%;
+  background: linear-gradient(135deg, #007bff, #28a745); /* Blue-to-green gradient */
+  border-radius: 5px;
+  border: 0;
+  cursor: pointer;
+  color: #fff;
+  font-size: 24px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  transition: all 0.3s;
+  margin-top: -4px;
+  font-weight: 700;
+}
+
+[type="submit"]:hover {
+  opacity: 0.9;
+  box-shadow: 0 0 15px #007bff; /* Blue glow on hover */
+}
+
+/* Tech Spotlight Effect */
+.tech-spotlight {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(0,123,255,0.05) 50%, transparent 70%);
+  opacity: 0.3;
+  animation: techPulse 10s infinite;
+}
+
+@keyframes techPulse {
+  0% { opacity: 0.3; transform: translateX(-50%) scale(1); }
+  50% { opacity: 0.5; transform: translateX(-50%) scale(1.2); }
+  100% { opacity: 0.3; transform: translateX(-50%) scale(1); }
+}
+
+/* Hover Scale Effect */
+.hover-scale {
+  position: relative;
+  overflow: hidden;
+}
+
+.hover-scale::before {
+  content: '💻';
+  position: absolute;
+  top: 50%;
+  left: -20px;
+  transform: translateY(-50%);
+  font-size: 1.2em;
+  color: #28a745; /* Green accent */
+  transition: left 0.3s ease;
+}
+
+.hover-scale:hover::before {
+  left: 10px;
+}
+
+/* Terminal Form Styling */
+.terminal {
+  border: 2px solid #007bff;
+  box-shadow: 0 0 20px rgba(0,123,255,0.3);
+}
+
+.terminal-input {
+  font-family: 'Courier New', monospace;
+  background-color: #121212 !important;
+  border: 1px dashed #28a745; /* Green dashed border */
+  color: #00ff00; /* Green terminal text */
+}
+
+.terminal-input:focus {
+  border: 1px solid #00ff00;
+  box-shadow: 0 0 10px rgba(0,255,0,0.5);
+}
+
+/* Tech Neon Social Icons */
+.portfolio-neon {
+  animation: neonFlicker 2s infinite;
+}
+
+@keyframes neonFlicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+  20%, 24%, 55% { opacity: 0.7; }
+}
+
+/* Navbar Logo Styling */
+.portfolio-navbar-logo {
+  height: 30px;
+  width: 30px; /* Ensure square dimensions for circular shape */
+  border-radius: 50%; /* Make logo circular */
+  margin-right: 10px;
+  filter: drop-shadow(0 0 5px rgba(0,123,255,0.5)); /* Blue glow */
+  object-fit: cover; /* Ensure image fits within circular bounds */
+}
+
+/* Timeline Styling */
+.timeline {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  width: 6px;
+  background: #007bff; /* Blue timeline */
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.timeline-item {
+  padding: 20px 40px;
+  position: relative;
+  width: 50%;
+}
+
+.timeline-item:nth-child(odd) {
+  left: 0;
+  text-align: right;
+}
+
+.timeline-item:nth-child(even) {
+  left: 50%;
+}
+
+.timeline-content {
+  padding: 20px;
+  border-radius: 6px;
+  position: relative;
+  border: 2px solid #28a745; /* Green border */
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: #007bff;
+  border-radius: 50%;
+  top: 40px;
+  z-index: 1;
+}
+
+.timeline-item:nth-child(odd)::before {
+  right: -13px;
+}
+
+.timeline-item:nth-child(even)::before {
+  left: -7px;
+}
+
+/* Hero Section */
+.hero {
+  padding: 60px 20px;
+  background: linear-gradient(180deg, rgba(30,30,30,0.8), rgba(18,18,18,1));
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0,123,255,0.2);
+}
+
+/* Project Card Styling */
+.project-card {
+  transition: transform 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 15px rgba(40,167,69,0.3); /* Green glow */
+}
+
+/* Tech Skill Item Styling */
+.tech-skill-item {
+  transition: all 0.3s ease;
+}
+
+.tech-skill-item:hover {
+  background: #1e1e1e;
+  box-shadow: 0 0 10px rgba(0,123,255,0.5); /* Blue glow */
+}
+
+/* Terminal Header Styling */
+.terminal-header {
+  padding: 60px 20px;
+  background: linear-gradient(180deg, rgba(30,30,30,0.9), rgba(18,18,18,1));
+  border-radius: 10px;
+  box-shadow: 0 0 25px rgba(0,123,255,0.3);
+}
+
+.typing-effect {
+  display: inline-block;
+  border-right: 2px solid #007bff;
+  animation: blink-caret 0.75s step-end infinite;
+}
+
+@keyframes blink-caret {
+  50% { border-color: transparent; }
+}
+
+/* Tech Module Styling */
+.tech-module {
+  transition: all 0.3s ease;
+}
+
+.tech-module:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(0,123,255,0.5); /* Blue hover effect */
+}
+
+/* Project Log Styling */
+.project-log {
+  border-left: 4px solid #28a745; /* Green accent */
+  transition: all 0.3s ease;
+}
+
+.project-log:hover {
+  background: #1e1e1e;
+  box-shadow: 0 0 15px rgba(40,167,69,0.3); /* Green glow */
+}
+
+/* Terminal Styling */
+.terminal {
+  border: 2px dashed #007bff;
+  background: linear-gradient(145deg, #121212, #1e1e1e);
+  box-shadow: 0 0 20px rgba(0,123,255,0.2);
+  padding: 20px;
+  border-radius: 8px;
+}
+
+/* Terminal Scan Styling */
+.terminal-scan {
+  padding: 40px 20px;
+  background: linear-gradient(180deg, rgba(30,30,30,0.9), rgba(18,18,18,1));
+  border-radius: 10px;
+  box-shadow: 0 0 25px rgba(0,123,255,0.3);
+}
+
+/* Alert Styling */
+.alert {
+  border: 2px solid #28a745; /* Green border */
+  animation: neonFlicker 2s infinite;
+}
+
+/* Digital Timeline Styling */
+.digital-timeline::before {
+  background: linear-gradient(180deg, #007bff, #28a745); /* Blue-to-green gradient */
+}
+
+.project-archive {
+  transition: all 0.3s ease;
+}
+
+.project-archive:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 15px rgba(40,167,69,0.3);
+}
+
+/* Achievement Entry Styling */
+.achievement-entry {
+  border-left: 4px solid #28a745; /* Green accent */
+  transition: all 0.3s ease;
+}
+
+.achievement-entry:hover {
+  background: #1e1e1e;
+  box-shadow: 0 0 10px rgba(0,123,255,0.5);
+}
+
+/* Network Node Styling */
+.network-node {
+  transition: all 0.3s ease;
+}
+
+.network-node:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 10px rgba(0,123,255,0.5);
+}
+
+/* System Spec Styling */
+.system-spec {
+  border: 2px solid #007bff;
+  transition: all 0.3s ease;
+}
+
+.system-spec:hover {
+  background: #1e1e1e;
+  box-shadow: 0 0 15px rgba(0,123,255,0.5);
+}
+
+/* Button Outline Blue */
+.btn-outline-primary {
+  border-color: #007bff;
+  color: #007bff;
+}
+
+.btn-outline-primary:hover {
+  background: #007bff;
+  color: #121212;
+}
+
+/* Form Validation Styling */
+.is-invalid {
+  border-color: #dc3545 !important;
+}
+
+.invalid-feedback {
+  color: #dc3545;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+}

@@ -1,0 +1,319 @@
+<%- include("partials/header.ejs") %>
+
+<main class="container py-5 position-relative">
+  <!-- Tech Spotlight Background -->
+  <div class="tech-spotlight"></div>
+
+  <section class="mx-auto" style="max-width: 850px;">
+    <div class="card border-0 shadow-lg rounded-4 bg-dark terminal">
+      <!-- Header -->
+      <div class="card-header bg-gradient text-white text-center rounded-top-4">
+        <h2 class="mb-1 fw-bold portfolio-neon">Resume Builder</h2>
+        <p class="mb-0 text-light">Creat your professional resume</p>
+      </div>
+
+      <!-- Body -->
+      <div class="card-body p-4 bg-dark">
+        <!-- Error Messages -->
+        <% if (locals.errors) { %>
+          <div class="alert alert-danger alert mb-3" role="alert">
+            <strong>System Alert:</strong>
+            <ul class="mb-0">
+              <% errors.forEach(error => { %>
+                <li><%= error.msg %></li>
+              <% }) %>
+            </ul>
+          </div>
+        <% } %>
+        <% if (locals.error) { %>
+          <div class="alert alert-danger alert mb-3" role="alert">
+            <strong>System Alert:</strong> <%= error %>
+          </div>
+        <% } %>
+
+        <form id="resumeForm" action="/submit-resume" method="POST" novalidate>
+          <!-- Personal Details -->
+          <div class="mb-4">
+            <label for="fullName" class="form-label text-primary">Full Name <span class="text-danger">*</span></label>
+            <input
+              type="text"
+              id="fullName"
+              name="fullName"
+              class="form-control form-control-lg bg-dark text-white terminal-input"
+              required
+              placeholder="Bruce Wayne"
+              value="<%= locals.formData?.fullName || '' %>"
+              aria-required="true"
+            />
+          </div>
+
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <label for="title" class="form-label text-primary">Title / Role <span class="text-danger">*</span></label>
+              <input
+                type="text"
+                id="title"
+                name="title"
+                class="form-control form-control-lg bg-dark text-white terminal-input"
+                required
+                placeholder="Dark Knight & CEO"
+                value="<%= locals.formData?.title || '' %>"
+                aria-required="true"
+              />
+            </div>
+            <div class="col-md-6">
+              <label for="location" class="form-label text-primary">Place </label>
+              <input
+                type="text"
+                id="location"
+                name="location"
+                class="form-control form-control-lg bg-dark text-white terminal-input"
+                placeholder="Gotham City"
+                value="<%= locals.formData?.location || '' %>"
+              />
+            </div>
+          </div>
+
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <label for="phone" class="form-label text-primary">Contact </label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                class="form-control form-control-lg bg-dark text-white terminal-input"
+                placeholder="+1 999-999-9999"
+                value="<%= locals.formData?.phone || '' %>"
+                pattern="\+?[\d\s-]*"
+              />
+            </div>
+            <div class="col-md-6">
+              <label for="email" class="form-label text-primary">Email <span class="text-danger">*</span></label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                class="form-control form-control-lg bg-dark text-white terminal-input"
+                required
+                placeholder="bruce@wayneenterprises.com"
+                value="<%= locals.formData?.email || '' %>"
+                aria-required="true"
+              />
+            </div>
+          </div>
+
+          <!-- Social Profiles -->
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <label for="linkedin" class="form-label text-primary">LinkedIn Profile</label>
+              <input
+                type="url"
+                id="linkedin"
+                name="linkedin"
+                class="form-control form-control-lg bg-dark text-white terminal-input"
+                placeholder="https://linkedin.com/in/brucewayne"
+                value="<%= locals.formData?.linkedin || '' %>"
+              />
+            </div>
+            <div class="col-md-6">
+              <label for="github" class="form-label text-primary">GitHub Profile</label>
+              <input
+                type="url"
+                id="github"
+                name="github"
+                class="form-control form-control-lg bg-dark text-white terminal-input"
+                placeholder="https://github.com/darkknight"
+                value="<%= locals.formData?.github || '' %>"
+              />
+            </div>
+          </div>
+
+          <!-- Summary -->
+          <div class="mb-4">
+            <label for="summary" class="form-label text-primary">Professional Summary <span class="text-danger">*</span></label>
+            <textarea
+              id="summary"
+              name="summary"
+              rows="4"
+              class="form-control form-control-lg bg-dark text-white terminal-input"
+              required
+              placeholder="Vigilante tech mastermind. Expert in stealth coding, Gotham defense, and enterprise-grade systems. Driven to protect and innovate with unyielding resolve."
+              aria-required="true"
+            ><%= locals.formData?.summary || '' %></textarea>
+          </div>
+
+          <!-- Technical Skills -->
+          <div class="mb-4">
+            <label for="skills" class="form-label text-primary">Tech Skills</label>
+            <textarea
+              id="skills"
+              name="skills"
+              class="form-control form-control-lg bg-dark text-white terminal-input"
+              rows="4"
+              placeholder="Languages: Java, Python, Kotlin, SQL, C++
+Tools: BatComputer, WayneOS, Shadow Protocols
+Frameworks: Cryptography, Surveillance APIs"
+            ><%= locals.formData?.skills || '' %></textarea>
+            <div class="form-text text-muted">List one skill per line</div>
+          </div>
+
+          <!-- Projects -->
+          <div class="mb-4">
+            <label for="projects" class="form-label text-primary">Projects</label>
+            <textarea
+              id="projects"
+              name="projects"
+              class="form-control form-control-lg bg-dark text-white terminal-input"
+              rows="6"
+              placeholder="WayneOS – Secure OS for mission-critical ops. 
+BatMobile AI – Autonomous navigation for Gotham patrols.
+Gotham Watchtower – Real-time crime analytics platform."
+            ><%= locals.formData?.projects || '' %></textarea>
+            <div class="form-text text-muted">Include operation name, tech, timeline, and impact</div>
+          </div>
+
+          <!-- Education -->
+          <div class="mb-4">
+            <label for="education" class="form-label text-primary">Education <span class="text-danger">*</span></label>
+            <textarea
+              id="education"
+              name="education"
+              class="form-control form-control-lg bg-dark text-white terminal-input"
+              rows="4"
+              required
+              placeholder="Master of Shadows – Gotham University (2010–2013)
+Bachelor of Engineering – MIT (2006–2010)"
+              aria-required="true"
+            ><%= locals.formData?.education || '' %></textarea>
+          </div>
+
+          <!-- Certifications -->
+          <div class="mb-4">
+            <label for="certifications" class="form-label text-primary">Certifications</label>
+            <textarea
+              id="certifications"
+              name="certifications"
+              class="form-control form-control-lg bg-dark text-white terminal-input"
+              rows="3"
+              placeholder="Certified Shadow Hacker (CSH)
+Gotham Defense Architect
+Darknet Neutralizer"
+            ><%= locals.formData?.certifications || '' %></textarea>
+          </div>
+
+          <!-- Languages -->
+          <div class="mb-4">
+            <label for="languages" class="form-label text-primary">Languages <span class="text-danger">*</span></label>
+            <input
+              type="text"
+              id="languages"
+              name="languages"
+              class="form-control form-control-lg bg-dark text-white terminal-input"
+              required
+              placeholder="English, Latin, Japanese"
+              value="<%= locals.formData?.languages || '' %>"
+              aria-required="true"
+            />
+          </div>
+
+          <!-- Expertise -->
+          <div class="mb-4">
+            <label for="expertise" class="form-label text-primary">Expertise <span class="text-danger">*</span></label>
+            <textarea
+              id="expertise"
+              name="expertise"
+              class="form-control form-control-lg bg-dark text-white terminal-input"
+              rows="3"
+              required
+              placeholder="Stealth Coding, Gotham Security, Cyber Warfare, Enterprise Systems, Threat Intelligence"
+              aria-required="true"
+            ><%= locals.formData?.expertise || '' %></textarea>
+          </div>
+
+          <!-- Submit -->
+          <div class="text-center">
+            <button type="submit" class="btn btn-lg btn-gradient px-5 rounded-pill text-white hover-scale">
+              Deploy Resume
+            </button>
+            <a href="/resume-form"><button type="reset" class="btn btn-outline-primary mt-2 hover-scale">Reset </button></a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  // Client-side form validation
+  const form = document.getElementById('resumeForm');
+  form.addEventListener('submit', (e) => {
+    const requiredFields = form.querySelectorAll('[required]');
+    let valid = true;
+
+    requiredFields.forEach(field => {
+      if (!field.value.trim()) {
+        valid = false;
+        field.classList.add('is-invalid');
+        if (!field.nextElementSibling?.classList.contains('invalid-feedback')) {
+          const feedback = document.createElement('div');
+          feedback.classList.add('invalid-feedback');
+          feedback.textContent = `${field.labels[0].textContent.replace('*', '').trim()} is required`;
+          field.parentNode.appendChild(feedback);
+        }
+      } else {
+        field.classList.remove('is-invalid');
+        const feedback = field.nextElementSibling;
+        if (feedback?.classList.contains('invalid-feedback')) {
+          feedback.remove();
+        }
+      }
+    });
+
+    const phone = form.querySelector('#phone');
+    if (phone.value && !phone.value.match(/^\+?[\d\s-]*$/)) {
+      valid = false;
+      phone.classList.add('is-invalid');
+      if (!phone.nextElementSibling?.classList.contains('invalid-feedback')) {
+        const feedback = document.createElement('div');
+        feedback.classList.add('invalid-feedback');
+        feedback.textContent = 'Invalid phone number format';
+        phone.parentNode.appendChild(feedback);
+      }
+    }
+
+    const linkedin = form.querySelector('#linkedin');
+    const github = form.querySelector('#github');
+    const urlPattern = /^(https?:\/\/)?([\w-]+\.)+[\w-]+(\/[\w-]*)*$/;
+    [linkedin, github].forEach(field => {
+      if (field.value && !urlPattern.test(field.value)) {
+        valid = false;
+        field.classList.add('is-invalid');
+        if (!field.nextElementSibling?.classList.contains('invalid-feedback')) {
+          const feedback = document.createElement('div');
+          feedback.classList.add('invalid-feedback');
+          feedback.textContent = `Invalid ${field.labels[0].textContent} URL`;
+          field.parentNode.appendChild(feedback);
+        }
+      }
+    });
+
+    if (!valid) {
+      e.preventDefault();
+    }
+  });
+
+  // Remove invalid feedback on input
+  form.querySelectorAll('input, textarea').forEach(field => {
+    field.addEventListener('input', () => {
+      if (field.classList.contains('is-invalid')) {
+        field.classList.remove('is-invalid');
+        const feedback = field.nextElementSibling;
+        if (feedback?.classList.contains('invalid-feedback')) {
+          feedback.remove();
+        }
+      }
+    });
+  });
+</script>
+
+<%- include("partials/footer.ejs") %>
