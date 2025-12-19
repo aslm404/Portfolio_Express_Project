@@ -63,17 +63,18 @@
   <!-- Contact Section: Get in Touch -->
   <section id="contact" class="mb-5" data-aos="fade-up" data-aos-delay="500">
     <h2 class="h4 text-primary mb-3">📧 Get in Touch</h2>
-    <form action="/contact" method="POST" class="p-4 border rounded shadow-sm bg-dark text-white">
+    <div id="contact-alert" class="alert d-none" role="alert"></div>
+    <form id="contact-form" action="/contact" method="POST" class="p-4 border rounded shadow-sm bg-dark text-white">
       <div class="mb-3">
-        <input type="text" class="form-control bg-dark text-white" name="name" placeholder="Your Name" required>
+        <input type="text" class="form-control bg-dark text-white" name="name" id="contact-name" placeholder="Your Name" required>
       </div>
       <div class="mb-3">
-        <input type="email" class="form-control bg-dark text-white" name="email" placeholder="Your Email" required>
+        <input type="email" class="form-control bg-dark text-white" name="email" id="contact-email" placeholder="Your Email" required>
       </div>
       <div class="mb-3">
-        <textarea class="form-control bg-dark text-white" name="message" rows="4" placeholder="Your Message..." required></textarea>
+        <textarea class="form-control bg-dark text-white" name="message" id="contact-message" rows="4" placeholder="Your Message..." required></textarea>
       </div>
-      <button type="submit" class="btn btn-primary hover-scale">Send Message</button>
+      <button type="submit" class="btn btn-primary hover-scale" id="contact-submit">Send Message</button>
     </form>
   </section>
 </main>
@@ -94,6 +95,54 @@
     }
   }
   setTimeout(type, 500);
+
+  // Contact form handling
+  const contactForm = document.getElementById('contact-form');
+  const contactAlert = document.getElementById('contact-alert');
+  const contactSubmit = document.getElementById('contact-submit');
+
+  if (contactForm) {
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const originalText = contactSubmit.textContent;
+      contactSubmit.disabled = true;
+      contactSubmit.textContent = 'Sending...';
+      contactAlert.classList.add('d-none');
+
+      const formData = new FormData(contactForm);
+      const data = Object.fromEntries(formData);
+
+      try {
+        const response = await fetch('/contact', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+          },
+          body: JSON.stringify(data),
+        });
+
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+          contactAlert.className = 'alert alert-success';
+          contactAlert.textContent = result.message || 'Thank you for your message! We will get back to you soon.';
+          contactAlert.classList.remove('d-none');
+          contactForm.reset();
+        } else {
+          throw new Error(result.error || 'Failed to send message');
+        }
+      } catch (error) {
+        contactAlert.className = 'alert alert-danger';
+        contactAlert.textContent = error.message || 'An error occurred. Please try again.';
+        contactAlert.classList.remove('d-none');
+      } finally {
+        contactSubmit.disabled = false;
+        contactSubmit.textContent = originalText;
+      }
+    });
+  }
 </script>
 
 <%- include("partials/footer.ejs") %>
